@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Average Player Salary by Year</title>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .chart-container {
+      width: 100%;
+      height: 100vh;
+      min-height: 500px;
+      padding: 16px;
+    }
+
+    #scatter-plot {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="chart-container">
+    <div
+      id="scatter-plot"
+      role="img"
+      aria-label="Scatter plot showing average player salary by year from 1985 through 2016"
+    ></div>
+  </main>
+
+  <script>
+    const chartTitle = "Average Player Salary by Year";
+    const xAxisTitle = "Year";
+    const yAxisTitle = "Average Player Salary";
+
+    const xValues = [
+      1985,
+      1986,
+      1987,
+      1988,
+      1989,
+      1990,
+      1991,
+      1992,
+      1993,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+    ];
+
+    const yValues = [
+      474257.75,
+      417147.04,
+      434729.47,
+      453171.08,
+      506323.08,
+      511973.69,
+      894961.19,
+      1047520.58,
+      976966.56,
+      1049588.56,
+      964979.07,
+      1027909.29,
+      1218687.44,
+      1280844.56,
+      1485316.85,
+      1992984.57,
+      2279841.06,
+      2392526.62,
+      2573472.95,
+      2491776.10,
+      2633830.80,
+      2834520.90,
+      2941435.85,
+      3136517.14,
+      3277646.98,
+      3278746.83,
+      3318838.25,
+      3458421.22,
+      3723344.35,
+      3980445.91,
+      4301276.09,
+      4396409.60
+    ];
+
+    const scatterTrace = {
+      x: xValues,
+      y: yValues,
+
+      type: "scatter",
+      mode: "markers",
+
+      name: "Average Player Salary",
+
+      marker: {
+        size: 8,
+        color: "#4f46e5",
+        opacity: 0.82,
+        line: {
+          color: "#312e81",
+          width: 1
+        }
+      },
+
+      hovertemplate:
+        "<b>Year:</b> %{x}<br>" +
+        "<b>Average Player Salary:</b> $%{y:,.2f}" +
+        "<extra></extra>"
+    };
+
+    const layout = {
+      title: {
+        text: chartTitle,
+        x: 0.5,
+        xanchor: "center",
+        font: {
+          family: "Arial, Helvetica, sans-serif",
+          size: 24,
+          color: "#111827"
+        }
+      },
+
+      paper_bgcolor: "#ffffff",
+      plot_bgcolor: "#ffffff",
+
+      margin: {
+        l: 105,
+        r: 35,
+        t: 85,
+        b: 80
+      },
+
+      hovermode: "closest",
+      showlegend: false,
+
+      xaxis: {
+        title: {
+          text: xAxisTitle,
+          standoff: 16,
+          font: {
+            size: 17,
+            color: "#111827"
+          }
+        },
+
+        tickfont: {
+          size: 13,
+          color: "#374151"
+        },
+
+        tickformat: "d",
+        dtick: 5,
+
+        showgrid: true,
+        gridcolor: "#e5e7eb",
+        gridwidth: 1,
+
+        showline: true,
+        linecolor: "#6b7280",
+        linewidth: 1,
+
+        zeroline: false,
+        fixedrange: false
+      },
+
+      yaxis: {
+        title: {
+          text: yAxisTitle,
+          standoff: 16,
+          font: {
+            size: 17,
+            color: "#111827"
+          }
+        },
+
+        tickfont: {
+          size: 13,
+          color: "#374151"
+        },
+
+        tickprefix: "$",
+        tickformat: ",.0f",
+        separatethousands: true,
+        rangemode: "tozero",
+
+        showgrid: true,
+        gridcolor: "#e5e7eb",
+        gridwidth: 1,
+
+        showline: true,
+        linecolor: "#6b7280",
+        linewidth: 1,
+
+        zeroline: false,
+        fixedrange: false
+      },
+
+      font: {
+        family: "Arial, Helvetica, sans-serif",
+        color: "#111827"
+      }
+    };
+
+    const config = {
+      responsive: true,
+      displaylogo: false,
+
+      modeBarButtonsToRemove: [
+        "select2d",
+        "lasso2d",
+        "autoScale2d",
+        "toggleSpikelines"
+      ],
+
+      toImageButtonOptions: {
+        format: "png",
+        filename: "average-player-salary-by-year",
+        height: 700,
+        width: 1100,
+        scale: 2
+      }
+    };
+
+    Plotly.newPlot(
+      "scatter-plot",
+      [scatterTrace],
+      layout,
+      config
+    );
+  </script>
+</body>
+</html>
